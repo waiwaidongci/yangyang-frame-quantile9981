@@ -17,3 +17,8 @@ class RunStatus(StrEnum):
 class Decision(StrEnum):
     APPROVED = 'approved'
     REJECTED = 'rejected'
+
+
+class SamplingStatus(StrEnum):
+    COLLECTING = 'collecting'
+    ESTIMATED = 'estimated'

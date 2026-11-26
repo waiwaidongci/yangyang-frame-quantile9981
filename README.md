@@ -32,6 +32,9 @@ API 默认绑定 `127.0.0.1:19434`，PostgreSQL 16 绑定 `127.0.0.1:17934`。�
 | `POST /api/runs` | JSON `dataset_id`、`label`、`settings`，返回 `202` 和运行 ID。`settings: {}` 采用默认参数 |
 | `GET /api/runs/{id}` | 查询 worker 状态及结果。完成后返回 `result.summary`、`metrics`、`tables`、`warnings` |
 | `POST /api/runs/{id}/review` | 负责人在计算完成后提交 `decision` 和 `note`，通过取值 `approved` |
+| `POST /api/runs/{id}/sampling` | 用班末余量对顺延镜头建立抽测计划，返回 `201`；重复或并发提交返回同一份计划 |
+| `GET /api/runs/{id}/sampling` | 查阅抽测计划：余量、每个可抽镜头的入样概率、无法评估标记及收齐后的加权覆盖率 |
+| `POST /api/runs/{id}/sampling/actuals` | JSON `measurements`（`shot_id`、`actual_minutes`）登记入样镜头实测工时，收齐后按入样概率加权估计 P90 覆盖率 |
 | `GET /api/runs/{id}/export/{key}` | 下载对应的 UTF-8 CSV，需运行已获批准 |
 
 | 可导出表 `key` | 内容 |

@@ -5,5 +5,6 @@ from .audit import Audit
 from .dataset import Dataset
 from .review import Review
 from .run import Run
+from .sampling import Sampling
 
-__all__ = ['Account', 'Audit', 'Dataset', 'Review', 'Run']
+__all__ = ['Account', 'Audit', 'Dataset', 'Review', 'Run', 'Sampling']
